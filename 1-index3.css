@@ -1,0 +1,437 @@
+/* ---------------------------------------------------
+   IMPORT GOOGLE FONT
+   - Dito natin kinukuha ang Google Font
+   - "Poppins" ang magiging font ng buong website
+--------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+
+
+/* ---------------------------------------------------
+   CSS VARIABLES
+   - Centralized colors para consistent ang design
+   - Kapag binago dito, buong website affected
+--------------------------------------------------- */
+:root {
+  --main-color: #C68B59;       /* Light brown / coffee main color */
+  --dark-main: #9d6536;        /* Mas dark na version ng main color */
+  --black: #13131a;            /* Dark color para sa text at icons */
+  --bg: #d7b784;               /* Background ng header at footer */
+}
+
+
+/* ---------------------------------------------------
+   GLOBAL RESET + BASIC STYLE
+   - Tinatanggal default margin at padding ng browser
+   - Ina-apply ang Poppins font sa lahat
+   - Inaalis underline ng links
+--------------------------------------------------- */
+* {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  text-decoration: none;
+  transition: .2s linear;
+}
+
+
+/* ---------------------------------------------------
+   HTML SETTINGS
+   - scroll-padding-top: para di matabunan ng fixed header
+   - smooth scrolling kapag gumagamit ng anchor links
+--------------------------------------------------- */
+html {
+  scroll-padding-top: 9rem;
+  scroll-behavior: smooth;
+}
+
+
+/* ---------------------------------------------------
+   BODY BACKGROUND
+   - Overall background design ng website
+--------------------------------------------------- */
+body {
+  background-color: #efe2ce;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+
+/* ---------------------------------------------------
+   HEADER (TOP NAVIGATION BAR)
+   - Fixed sa taas ng screen
+   - Laging visible kahit mag-scroll
+--------------------------------------------------- */
+header {
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 2%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;           /* Para manatili sa ibabaw ng lahat */
+  flex-wrap: wrap;
+}
+
+
+/* LOGO INSIDE HEADER */
+.header .logo img {
+  height: 75px;
+  margin-left: 15px;
+}
+
+
+/* NAVIGATION BAR INSIDE HEADER */
+.header .navbar {
+  margin-right: 70%;
+}
+
+
+/* NAVBAR LINKS */
+.header .navbar a {
+  color: #000;
+  font-size: 25px;
+  margin-left: 35px;
+  margin-right: 15px;
+  font-weight: bold;
+}
+
+
+/* Para naka-horizontal ang bawat menu item */
+nav ul li {
+  display: inline-block;
+}
+
+
+/* HOVER EFFECT AT ACTIVE LINK */
+.header .navbar a:hover,
+a.active {
+  color: floralwhite;
+  border-bottom: .2rem solid floralwhite;
+  transition: .3s;
+}
+
+
+/* ---------------------------------------------------
+   MOBILE MENU BUTTON (HAMBURGER ICON)
+   - Lalabas lang sa maliit na screen
+--------------------------------------------------- */
+.check-btn {
+  font-size: 30px;
+  color: black;
+  margin-left: 15px;
+  cursor: pointer;
+  display: none;     /* Hidden sa desktop view */
+}
+
+.check-btn:hover {
+  color: floralwhite;
+  transition: .3s;
+}
+
+
+/* Hidden checkbox na ginagamit pang-toggle ng mobile menu */
+#check {
+  display: none;
+}
+
+
+/* ---------------------------------------------------
+   RESPONSIVE NAVIGATION (FOR SMALL SCREENS)
+--------------------------------------------------- */
+@media (max-width: 1020px) {
+
+  .header .navbar {
+    margin-right: 25px;
+  }
+
+  .check-btn {
+    display: block;        /* Ipakita hamburger icon */
+  }
+
+  /* Fullscreen slide-out mobile menu */
+  ul {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background-color: var(--dark-main);
+    top: 90px;
+    left: -100%;           /* Nakatago sa kaliwa */
+    text-align: center;
+    transition: all .3s;
+  }
+
+  nav ul li {
+    display: block;
+  }
+
+  nav ul li a {
+    font-size: 45px;
+    color: floralwhite;
+    font-weight: bold;
+    line-height: 120px;
+  }
+
+  .header .navbar ul li a:hover,
+  a.active {
+    background: none;
+    color: var(--bg);
+    border-bottom: .3rem solid var(--bg);
+    transition: .2s;
+  }
+
+  /* Kapag naka-check ang checkbox, lalabas ang menu */
+  #check:checked ~ ul {
+    left: 0;
+  }
+}
+
+
+/* ---------------------------------------------------
+   HEADER ICONS (CART, USER, ETC.)
+--------------------------------------------------- */
+.header .icons div {
+  cursor: pointer;
+  padding-right: 12px;
+  color: var(--black);
+  font-size: 32px;
+  border: none;
+  display: inline-block;
+}
+
+.header .icons div:hover {
+  color: floralwhite;
+  transition: .3s;
+}
+
+
+/* ---------------------------------------------------
+   SEARCH BAR INSIDE HEADER
+--------------------------------------------------- */
+.header .search-form {
+  margin-left: 240px;
+}
+
+.header .search-form input {
+  height: 50px;
+  width: 340px;
+  font-size: 1.6rem;
+  color: var(--black);
+  text-transform: none;
+  background: whitesmoke;
+  border-radius: 50px;
+  border-color: var(--main-color);
+  margin-right: 17px;
+  padding: 10px;
+}
+
+
+/* Adjust search bar size sa smaller screens */
+@media (max-width: 1020px) {
+  .header .search-form input {
+    height: 40px;
+    width: 300px;
+  }
+}
+
+
+/* ---------------------------------------------------
+   MAIN CONTENT AREA
+   - Para di matakpan ng fixed header
+--------------------------------------------------- */
+.content {
+  width: 95%;
+  margin-left: 3%;
+  margin-top: 150px;
+}
+
+
+/* ---------------------------------------------------
+   ABOUT SECTION (FIRST PART)
+--------------------------------------------------- */
+.about {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 70px 0;
+}
+
+
+/* Image sa kaliwang side */
+.about-image {
+  flex: 1;
+  overflow: hidden;
+}
+
+.about-image img {
+  max-width: 101%;
+  height: auto;
+  display: block;
+  transition: 0.5s ease;
+}
+
+
+/* Text content sa kanang side */
+.about-content {
+  flex: 1;
+}
+
+.about-content h2 {
+  font-size: 34px;
+  margin: 0 20px 15px 50px;
+  color: #000;
+}
+
+.about-content p {
+  font-size: 20px;
+  line-height: 1.5;
+  color: #000;
+  margin: 0 20px 0 50px;
+  text-align: justify;
+}
+
+.about-content .buy-now:hover {
+  background-color: var(--dark-main);
+}
+
+
+/* Search icon beside search bar */
+.header .search-form label {
+  cursor: pointer;
+  font-size: 2.2rem;
+  margin-right: 1rem;
+  color: var(--black);
+}
+
+.header .search-form label:hover {
+  color: var(--main-color);
+}
+
+
+/* ---------------------------------------------------
+   GLOBAL HEADINGS FOR SECTIONS
+--------------------------------------------------- */
+.heading {
+  font-size: 5rem;
+  text-align: center;
+}
+
+.heading span {
+  color: var(--dark-main);
+}
+
+.heading-description {
+  text-align: center;
+  padding: 1.3rem 0;
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+
+/* ---------------------------------------------------
+   CATEGORY TITLE STYLING
+--------------------------------------------------- */
+.menu .category-text {
+  border: black solid 1px;
+  border-radius: 4px;
+  display: inline-block;
+  font-size: 40px;
+  margin-left: 20%;
+  padding: 1rem;
+}
+
+
+/* ---------------------------------------------------
+   MENU GRID (TOP SELLING ITEMS)
+--------------------------------------------------- */
+.menu .heading {
+  margin-top: 2%;
+}
+
+.menu .container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+  gap: 0.3rem;
+  padding: 2.5rem 0;
+  grid-row-gap: 7rem;
+  padding-left: 7rem;
+}
+
+
+/* Individual product box */
+.menu .container .menu-box {
+  width: 70%;
+  max-width: 400px;
+  max-height: 200%;
+  box-shadow: 3px 3px 10px rgba(179, 179, 179, 0.2);
+  border-radius: 20px;
+  padding: 0.5rem;
+  border: 3px solid var(--dark-main);
+}
+
+
+/* Product image */
+.menu .container .menu-box img {
+  width: 70%;
+  border-radius: 10px;
+  margin-top: 10px;
+  margin-left: 50px;
+}
+
+
+/* Product text container */
+.menu .container .menu-box .menu-content {
+  padding: 1.2rem 50px;
+  text-align: justify;
+}
+
+
+/* Product title */
+.menu .container .menu-box .menu-content h3 {
+  font-size: 20px;
+  margin-bottom: 5px;
+  text-align: center;
+  color: black;
+}
+
+
+/* Product description */
+.menu .container .menu-box .menu-content p {
+  font-size: 16px;
+  margin-bottom: 25px;
+  color: var(--black);
+}
+
+
+/* Buy Now button */
+.menu .container .menu-box .menu-content a {
+  font-size: 17px;
+  color: #fff;
+  background-color: var(--main-color);
+  margin-left: 50px;
+  border-radius: 50px;
+  border: 2px solid var(--dark-main);
+  padding: 5px 10px;
+}
+
+.menu .container .menu-box .menu-content a:hover {
+  background-color: var(--dark-main);
+}
+
+
+/* Hover effect ng product card */
+.menu .container .menu-box:hover {
+  box-shadow: 0px 0px 10px 0px #865439;
+}
+
+
+/* Link to full menu */
+.menu .to-menu {
+  display: flex;
+  flex-wrap: wrap;
+  padding:

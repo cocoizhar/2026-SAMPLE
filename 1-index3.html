@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<!-- I-declare natin na ito ay isang HTML5 document -->
+<html>
+
+<head>
+    <!-- I-set ang character encoding para suportahan lahat ng characters -->
+    <meta charset="utf-8">
+
+    <!-- Para maging responsive ang page sa iba't ibang screen sizes (lalo na sa mobile) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Title ng page na makikita sa tab ng browser -->
+    <title>Home</title>
+
+    <!-- Icon ng website na makikita sa tabi ng title sa browser tab -->
+    <link rel="icon" type="image/x-icon" href="Icons/Logo.png">
+
+    <!-- Import ng Font Awesome library para sa mga icon -->
+    <link rel="stylesheet" type="text/css"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- External CSS file para sa styling ng webpage -->
+    <link rel="stylesheet" type="text/css" href="1-index2.css">
+</head>
+
+<body>
+
+    <!-- HEADER SECTION: Dito nandito ang logo, navigation bar, at mga icons (cart, profile, etc.) -->
+    <header class="header">
+
+        <!-- Logo ng website, kapag kino-click ay babalik sa homepage -->
+        <a href="1-index.html" class="logo">
+            <img src="Icons/Logo.png" alt="SEM Coffee Logo">
+        </a>
+
+        <!-- NAVIGATION BAR -->
+        <nav class="navbar">
+
+            <!-- Checkbox na ginagamit para i-toggle ang mobile menu -->
+            <input type="checkbox" id="check">
+
+            <!-- Label na nagsisilbing button para sa menu toggle sa mobile (hamburger icon) -->
+            <label for="check" class="check-btn">
+                <i class="fas fa-bars"></i> <!-- Hamburger icon mula sa Font Awesome -->
+            </label>
+
+            <!-- Listahan ng navigation links -->
+            <ul>
+                <!-- "active" class para ma-highlight ang kasalukuyang page -->
+                <li><a class="active" href="1-index.html">Home</a></li>
+                <li><a href="2-menu.html">Menu</a></li>
+                <li><a class="active" href="3-about.html">About Us</a></li>
+            </ul>
+
+        </nav>
+        <!-- END NG NAVIGATION BAR -->
+
+
+        <!-- ICONS SECTION: Dito nandito ang mga icons gaya ng cart -->
+        <div class="icons">
+
+            <!-- Cart container na may hover effect para ipakita ang laman ng cart -->
+            <div class="cart-container"
+                 onmouseover="showCartForm()"
+                 onmouseout="hideCartForm()">
+
+                <!-- Cart icon na naka-link sa checkout page -->
+                <a href="4-checkout.html">
+                    <div class="fas fa-shopping-cart" id="cartButton" aria-label="Shopping Cart"></div>
+                </a>
+
+                <!-- Dropdown form na nagpapakita ng mga item sa cart kapag naka-hover -->
+                <div class="cart-form" id="cartForm">
+                    <form>
+                        <!-- Dito ipo-populate dynamically ang mga cart items gamit JavaScript -->
+                        <div id="cartItems"></div>
+
+                        <!-- Display ng total price ng mga items sa cart -->
+                        <div id="total-price">
+                            Total Price: ₱<span id="totalPrice">0.00</span>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+        <!-- END NG ICONS SECTION -->
+
+    </header>
+    <!-- END NG HEADER SECTION -->
+
+
+
+    <!-- MAIN CONTENT: Dito ang pangunahing laman ng page -->
+    <div class="content">
+
+        <!-- ABOUT SECTION: Nagbibigay ng impormasyon tungkol sa SEM Coffee -->
+        <section class="about">
+
+            <!-- Section para sa larawan ng about banner -->
+            <div class="about-image">
+                <img src="Banners/coverphoto1.png" alt="SEM Coffee Banner">
+            </div>
+
+            <!-- Section para sa text content na katabi ng image -->
+            <div class="about-content">
+                <h2>Have your break with the SEM coffee!</h2>
+
+                <!-- Detalyadong paliwanag tungkol sa coffee shop -->
+                <p>
+                    SEM is a recently developed coffee shop that became known in the coffee industry for its uniqueness in 2021.
+                    It was founded by Shantal, Erraine, and Melanie. The brand is known for its innovation and quality, sourcing
+                    top-grade Arabica beans and using advanced roasting techniques in small batches. They go beyond just serving coffee,
+                    crafting an experience that transcends the ordinary. Their commitment to product promotion extends beyond serving,
+                    weaving a narrative that invites coffee enthusiasts to embark on a flavorful journey. Every cup from SEM is a testament
+                    to their dedication to the art of coffee and the essence of Philippines culture.
+                </p>
+            </div>
+
+        </section>
+        <!-- END NG ABOUT SECTION -->
+
+    </div>
+    <!-- END NG MAIN CONTENT -->
+
+
+
+    <!-- BEST SELLING DRINKS SECTION: Pinapakita dito ang mga best seller products -->
+    <section class="menu" id="menu">
+
+        <!-- Heading ng section na may styled span para sa emphasis -->
+        <h1 class="heading">BEST <span>SELLING</span> DRINKS</h1>
+
+        <!-- Container para sa mga produkto -->
+        <div class="menu">
+            <div class="container menu-section">
+
+                <!-- PRODUCT 1: Frappe Javachip -->
+                <a href="2-menu.html#frappe-javachip">
+                    <div class="menu-box">
+
+                        <!-- Larawan ng produkto -->
+                        <div class="menu-img">
+                            <img src="Products/No BG/frappe-javachip.png" alt="Frappe Javachip">
+                        </div>
+
+                        <!-- Tekstong description ng produkto -->
+                        <div class="menu-content">
+                            <h3>Frappe Javachip</h3>
+                            <p>A crunchy delight with chocolate chips in this espresso-infused frappe.</p>
+                        </div>
+
+                    </div>
+                </a>
+
+                <!-- PRODUCT 2: Iced Americano -->
+                <a href="2-menu.html#iced-americano">
+                    <div class="menu-box">
+                        <div class="menu-img">
+                            <img src="Products/No BG/iced_americano.png" alt="Iced Americano">
+                        </div>
+
+                        <div class="menu-content">
+                            <h3>Iced Americano</h3>
+                            <p>A refreshing and crisp classic Americano served chilled.</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- PRODUCT 3: Hot Mocha -->
+                <a href="2-menu.html#hot-mocha">
+                    <div class="menu-box">
+                        <div class="menu-img">
+                            <img src="Products/No BG/hot_mocha.png" alt="Hot Mocha">
+                        </div>
+
+                        <div class="menu-content">
+                            <h3>Hot Mocha</h3>
+                            <p>A warm harmony of chocolate and espresso for a calming sip.</p>
+                        </div>
+
+                    </div>
+                </a>
+
+            </div>
+
+            <!-- Button para makita ang buong menu page -->
+            <div class="to-menu">
+                <a href="2-menu.html">See more drinks here!</a>
+            </div>
+
+        </div>
+    </section>
+    <!-- END NG BEST SELLING DRINKS SECTION -->
+
+
+
+    <!-- External JavaScript file para sa mga functions gaya ng menu at cart -->
+    <script src="2-menu.js"></script>
+
+
+
+    <!-- FOOTER SECTION: Dito nandito ang location, newsletter, at contact info -->
+    <section class="footer">
+
+        <div class="container">
+
+            <!-- LOCATION BOX: Address at link sa Google Maps -->
+            <div class="footer-box-1">
+                <h3>Location</h3>
+
+                <!-- Link sa Google Maps na mag-oopen sa bagong tab -->
+                <div class="footer-loc">
+                    <a href="https://www.google.com/maps/place/TUP+-+College+of+Industrial+Technology"
+                       target="_blank" rel="noopener noreferrer">
+                       College of Industrial Technology, 660. TUP, Ermita, Manila, 1000
+                    </a>
+                </div>
+            </div>
+
+            <!-- NEWSLETTER BOX: Para makapag-subscribe sa updates -->
+            <div class="footer-box">
+                <h3>Newsletter</h3>
+                <p>Stay updated with our latest news</p>
+
+                <!-- Simpleng form para sa email input at submit button -->
+                <form>
+                    <input type="email" name="email" placeholder="name@gmail.com" required>
+                    <button type="submit" aria-label="Subscribe"><i class="fa-solid fa-right-long"></i></button>
+                </form>
+            </div>
+
+            <!-- CONTACT BOX: Social media links -->
+            <div class="footer-box">
+                <h3>Contact Us</h3>
+                <p>Connect with us on:</p>
+
+                <!-- Mga social media icon links -->
+                <div class="icons">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+    <!-- END NG FOOTER -->
+
+</body>
+
+</html>

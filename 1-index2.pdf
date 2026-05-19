@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<!-- Declares the document type as HTML5 -->
+<html>
+
+<head>
+    <!-- Sets the character encoding to support all symbols and letters -->
+    <meta charset="utf-8">
+
+    <!-- Enables responsive design for mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Title displayed on the browser tab -->
+    <title>Home</title>
+
+    <!-- Website icon shown on the browser tab -->
+    <link rel="icon" type="image/x-icon" href="Icons/Logo.png">
+
+    <!-- Font Awesome icons library -->
+    <link rel="stylesheet" type="text/css"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- External CSS file that styles the webpage -->
+    <link rel="stylesheet" type="text/css" href="1-index2.css">
+</head>
+
+<body>
+
+    <!-- HEADER: Contains the website logo, navigation bar, and icons -->
+    <header class="header">
+
+        <!-- WEBSITE LOGO that links back to the homepage -->
+        <a href="1-index.html" class="logo">
+            <img src="Icons/Logo.png">
+        </a>
+
+        <!-- NAVIGATION BAR SECTION -->
+        <nav class="navbar">
+
+            <!-- Checkbox trick used for mobile menu toggle -->
+            <input type="checkbox" id="check">
+
+            <!-- Menu icon (hamburger icon) for mobile navigation -->
+            <label for="check" class="check-btn">
+                <i class="fas fa-bars"></i>
+            </label>
+
+            <!-- Navigation links -->
+            <ul>
+                <li><a class="active" href="1-index.html">Home</a></li>
+                <li><a href="2-menu.html">Menu</a></li>
+                <li><a class="active" href="3-about.html">About Us</a></li>
+            </ul>
+
+        </nav>
+        <!-- END NAVIGATION BAR -->
+
+
+        <!-- ICONS SECTION (Cart, Profile, etc.) -->
+        <div class="icons">
+
+            <!-- Cart container with hover event to show items -->
+            <div class="cart-container"
+                 onmouseover="showCartForm()"
+                 onmouseout="hideCartForm()">
+
+                <!-- Cart icon linking to checkout page -->
+                <a href="4-checkout.html">
+                    <div class="fas fa-shopping-cart" id="cartButton"></div>
+                </a>
+
+                <!-- Dropdown cart preview form -->
+                <div class="cart-form" id="cartForm">
+                    <form>
+                        <!-- Where items will be dynamically displayed -->
+                        <div id="cartItems"></div>
+
+                        <!-- Total amount section -->
+                        <div id="total-price">
+                            Total Price: ₱<span id="totalPrice">0.00</span>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+        <!-- END ICONS SECTION -->
+
+    </header>
+    <!-- END HEADER -->
+
+
+
+    <!-- MAIN CONTENT SECTION -->
+    <div class="content">
+
+        <!-- ABOUT SECTION explaining what SEM Coffee is -->
+        <section class="about">
+
+            <!-- Image section for the about banner -->
+            <div class="about-image">
+                <img src="Banners/coverphoto1.png">
+            </div>
+
+            <!-- Text section beside the image -->
+            <div class="about-content">
+                <h2>Have your break with the SEM coffee!</h2>
+
+                <!-- Description of the coffee shop -->
+                <p>
+                    SEM is a recently developed coffee shop that became known in the coffee industry for its uniqueness in 2021.
+                    It was founded by Shantal, Erraine, and Melanie. The brand is known for its innovation and quality, sourcing
+                    top-grade Arabica beans and using advanced roasting techniques in small batches. They go beyond just serving coffee,
+                    crafting an experience that transcends the ordinary. Their commitment to product promotion extends beyond serving,
+                    weaving a narrative that invites coffee enthusiasts to embark on a flavorful journey. Every cup from SEM is a testament
+                    to their dedication to the art of coffee and the essence of Philippines culture.
+                </p>
+            </div>
+
+        </section>
+        <!-- END ABOUT SECTION -->
+
+    </div>
+    <!-- END MAIN CONTENT -->
+
+
+
+    <!-- BEST SELLING DRINKS SECTION -->
+    <section class="menu" id="menu">
+
+        <!-- Section heading with styled span -->
+        <h1 class="heading">BEST <span>SELLING</span> DRINKS</h1>
+
+        <!-- Container for best selling products -->
+        <div class="menu">
+            <div class="container menu-section">
+
+                <!-- PRODUCT 1 -->
+                <a href="2-menu.html#frappe-javachip">
+                    <div class="menu-box">
+
+                        <!-- Product image -->
+                        <div class="menu-img">
+                            <img src="Products/No BG/frappe-javachip.png" alt="Frappe Javachip">
+                        </div>
+
+                        <!-- Product text description -->
+                        <div class="menu-content">
+                            <h3>Frappe Javachip</h3>
+                            <p>A crunchy delight with chocolate chips in this espresso-infused frappe.</p>
+                        </div>
+
+                    </div>
+                </a>
+
+
+                <!-- PRODUCT 2 -->
+                <a href="2-menu.html#iced-americano">
+                    <div class="menu-box">
+                        <div class="menu-img">
+                            <img src="Products/No BG/iced_americano.png" alt="Iced Americano">
+                        </div>
+
+                        <div class="menu-content">
+                            <h3>Iced Americano</h3>
+                            <p>A refreshing and crisp classic Americano served chilled.</p>
+                        </div>
+                    </div>
+                </a>
+
+
+                <!-- PRODUCT 3 -->
+                <a href="2-menu.html#hot-mocha">
+                    <div class="menu-box">
+                        <div class="menu-img">
+                            <img src="Products/No BG/hot_mocha.png" alt="Hot Mocha">
+                        </div>
+
+                        <div class="menu-content">
+                            <h3>Hot Mocha</h3>
+                            <p>A warm harmony of chocolate and espresso for a calming sip.</p>
+                        </div>
+
+                    </div>
+                </a>
+
+            </div>
+
+            <!-- Button linking to full Menu page -->
+            <div class="to-menu">
+                <a href="2-menu.html">See more drinks here!</a>
+            </div>
+
+        </div>
+    </section>
+    <!-- END BEST SELLING DRINKS -->
+
+
+
+    <!-- External JavaScript file handling menu/cart functions -->
+    <script src="2-menu.js"></script>
+
+
+
+    <!-- FOOTER SECTION -->
+    <section class="footer">
+
+        <div class="container">
+
+            <!-- LOCATION BOX -->
+            <div class="footer-box-1">
+                <h3>Location</h3>
+
+                <!-- Google Maps link -->
+                <div class="footer-loc">
+                    <a href="https://www.google.com/maps/place/TUP+-+College+of+Industrial+Technology"
+                       target="_blank">
+                       College of Industrial Technology, 660. TUP, Ermita, Manila, 1000
+                    </a>
+                </div>
+            </div>
+
+            <!-- NEWSLETTER BOX -->
+            <div class="footer-box">
+                <h3>Newsletter</h3>
+                <p>Stay updated with our latest news</p>
+
+                <!-- Email input and submit button -->
+                <form>
+                    <input type="email" name="email" placeholder="name@gmail.com">
+                    <button type="submit"><i class="fa-solid fa-right-long"></i></button>
+                </form>
+            </div>
+
+            <!-- CONTACT BOX -->
+            <div class="footer-box">
+                <h3>Contact Us</h3>
+                <p>Connect with us on:</p>
+
+                <!-- Social icons container -->
+                <div class="icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+    <!-- END FOOTER -->
+
+</body>
+</html>

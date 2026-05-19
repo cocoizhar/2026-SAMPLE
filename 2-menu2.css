@@ -1,0 +1,813 @@
+/* ===================================================
+   GOOGLE FONT IMPORT
+   - Kinukuha ang Poppins font mula sa Google Fonts
+   - Ito ang magiging default font ng buong website
+=================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+
+
+/* ===================================================
+   ROOT VARIABLES
+   - Dito dine-define ang main colors ng website
+   - Para madaling palitan ang theme colors
+=================================================== */
+:root {
+  --main-color: #C68B59;
+  --dark-main: #9d6536;
+  --black: #13131a;
+  --bg: #d7b784;
+}
+
+
+/* ===================================================
+   OVERALL DESIGN / GLOBAL RESET
+   - Ina-apply sa LAHAT ng elements (*)
+   - Tinanggal ang default margin at padding ng browser
+   - Inaalis ang underline ng links at list bullets
+=================================================== */
+
+/*overall design*/
+* {
+  font-family: 'Poppins', sans-serif;
+  margin: 0px;
+  padding: 0px;
+  outline: none;
+  text-decoration: none;
+  /*  text-transform: capitalize; */
+  transition: .2 linear;
+  list-style: none;
+}
+
+
+/* ===================================================
+   HTML SETTINGS
+   - scroll-padding-top para hindi matakpan ng fixed header
+   - smooth scrolling kapag gumagamit ng anchor links
+=================================================== */
+html {
+  scroll-padding-top: 9rem;
+  scroll-behavior: smooth;
+}
+
+
+/* ===================================================
+   BODY BACKGROUND
+   - Pangunahing background ng buong website
+   - Fixed para hindi gumagalaw kapag nag-scroll
+=================================================== */
+
+/*body bg*/
+body {
+  /* background: linear-gradient(30deg, rgba(244,163,164, 1), rgba(143,193,212,1)); */
+  background-color: #efe2ce;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+
+/* ===================================================
+   HEADER DESIGN
+   - Fixed navigation bar sa taas ng page
+   - Gumagamit ng flexbox para sa alignment
+=================================================== */
+
+/*header design*/
+header {
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  /*  justify-content: center; */
+  padding: 0.5rem 2%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000px;
+  flex-wrap: wrap;
+}
+
+
+/* ===================================================
+   LOGO IMAGE
+   - Size at spacing ng logo sa header
+=================================================== */
+.header .logo img {
+  height: 75px;
+  margin-left: 15px;
+}
+
+
+/* ===================================================
+   NAVBAR CONTAINER
+   - Ina-adjust ang pwesto ng navigation links
+=================================================== */
+.header .navbar {
+  margin-right: 70%;
+}
+
+
+/* ===================================================
+   NAVIGATION LINKS
+   - Font size, color, at spacing ng menu links
+=================================================== */
+.header .navbar a {
+  color: #000;
+  font-size: 25px;
+  margin-left: 35px;
+  margin-right: 15px;
+  font-weight: bold;
+}
+
+
+/* Ginagawang horizontal ang list items */
+nav ul li {
+  display: inline-block;
+}
+
+
+/* ===================================================
+   HOVER AT ACTIVE STATE
+   - Effect kapag naka-hover o active ang link
+=================================================== */
+.header .navbar a:hover,
+a.active {
+  color: floralwhite;
+  border-bottom: .2rem solid floralwhite;
+  transition: .3s;
+}
+
+
+/* ===================================================
+   HAMBURGER MENU BUTTON
+   - Lalabas lang sa maliit na screen
+=================================================== */
+.check-btn {
+  font-size: 30px;
+  color: black;
+  margin-left: 15px;
+  cursor: pointer;
+  display: none;
+}
+
+.check-btn:hover {
+  color: floralwhite;
+  transition: .3s;
+}
+
+
+/* Hidden checkbox na ginagamit sa responsive menu */
+#check {
+  display: none;
+}
+
+
+/* ===================================================
+   RESPONSIVE MENU
+   - Ina-activate kapag screen width <= 1020px
+=================================================== */
+
+/* RESPONSIVE MENU */
+@media (max-width: 1020px) {
+
+  .header .navbar {
+    margin-right: 25px;
+  }
+
+  .check-btn {
+    display: block;
+  }
+
+  ul {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background-color: var(--dark-main);
+    top: 90px;
+    left: -100%;
+    text-align: center;
+    transition: all .3s;
+  }
+
+  nav ul li {
+    display: block;
+  }
+
+  nav ul li a {
+    font-size: 45px;
+    color: floralwhite;
+    font-weight: bold;
+    line-height: 120px;
+  }
+
+  .header .navbar ul li a:hover,
+  a.active {
+    background: none;
+    color: var(--bg);
+    border-bottom: .3rem solid var(--bg);
+    transition: .2s;
+  }
+
+  #check:checked ~ ul {
+    left: 0;
+  }
+
+}
+/* RESPONSIVE MENU */
+
+
+/* ===================================================
+   ICONS (CART / USER)
+   - Style ng icons sa header
+=================================================== */
+
+/*ICONS - CART-USER*/
+.header .icons div {
+  cursor: pointer;
+  padding-right: 12px;
+  color: var(--black);
+  font-size: 32px;
+  border: none;
+  display: inline-block;
+}
+
+.header .icons div:hover {
+  color: floralwhite;
+  transition: .3s;
+}
+/*ICONS - CART-USER*/
+
+
+/* ===================================================
+   SEARCH BAR
+   - Design ng search input sa header
+=================================================== */
+.header .search-form {
+  margin-left: 240px;
+}
+
+.header .search-form input {
+  height: 50px;
+  width: 340px;
+  font-size: 1.6rem;
+  color: var(--black);
+  text-transform: none;
+  background: whitesmoke;
+  border-radius: 50px;
+  border-color: var(--main-color);
+  margin-right: 17px;
+  padding: 10px;
+}
+
+@media (max-width: 1020px) {
+  .header .search-form input {
+    height: 40px;
+    width: 300px;
+  }
+}
+
+
+/* ===================================================
+   HEADER END
+=================================================== */
+
+
+/* ===================================================
+   CART FORM CONTAINER
+   - Positioning ng cart dropdown
+=================================================== */
+
+/*----------------------CART FORM----------------------*/
+.cart-container {
+  position: relative;
+  display: inline-block;
+}
+
+
+/* Cart scroll behavior */
+#cart-form {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+#cart-form::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* ===================================================
+   CART DROPDOWN PANEL
+   - Hidden by default
+=================================================== */
+#cartForm {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: -450%;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  padding: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 1;
+  width: 325px;
+  height: 480px;
+}
+
+
+/* ===================================================
+   TOTAL PRICE DISPLAY
+=================================================== */
+#total-price {
+  font-weight: bolder;
+  font-size: 25px;
+  border: solid;
+  border-width: 3px;
+  border-color: #555;
+  display: block;
+  padding: 5px;
+  text-align: center;
+  color: black;
+}
+
+
+/* ===================================================
+   CART ITEMS LIST
+=================================================== */
+#cartItems {
+  display: flex;
+  flex-direction: column;
+  max-height: 430px;
+  overflow-y: auto;
+}
+
+
+/* Scrollbar styling */
+#cartItems::-webkit-scrollbar {
+  width: 12px;
+}
+
+#cartItems::-webkit-scrollbar-track {
+  background-color: #f1f1f1;
+}
+
+#cartItems::-webkit-scrollbar-thumb {
+  background-color: #888;
+  border-radius: 6px;
+}
+
+#cartItems::-webkit-scrollbar-thumb:hover {
+  background-color: #555;
+}
+
+
+/* Individual cart item */
+#cartItems > div {
+  border-bottom: 1px solid #ccc;
+  padding: 20px 0;
+  display: flex;
+}
+
+
+/* Cart item image */
+#cartItems img {
+  width: 50%;
+  height: 50%;
+  margin-right: 10px;
+  margin-top: -20px;
+}
+
+
+/* Cart item info container */
+#cartItems .cart-item-info {
+  flex-grow: 1;
+}
+
+
+/* Item title */
+#cartItems .cart-item-info h4 {
+  margin: 0;
+  font-size: 15px;
+  color: black;
+}
+
+
+/* Item price / description */
+#cartItems .cart-item-info p {
+  margin: 0;
+  font-size: 15px;
+  color: black;
+}
+
+
+/* Quantity label */
+#cartItems .quantity-label {
+  font-weight: bold;
+  font-size: 15px;
+  text-align: center;
+  border-radius: 8px;
+  border-style: solid;
+  padding: 0.3rem;
+  color: black;
+}
+
+
+/* Hide scrollbar completely */
+#cartItems::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+
+/* Quantity input styling */
+.quantity-controls input[type="number"] {
+  width: 40px;
+  padding: 3px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin: 0 1px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+
+/* Quantity label text */
+.product-info label[for="quantity"] {
+  font-weight: bold;
+  color: #785148;
+  margin-right: 1px;
+}
+/* ===================================================
+   CLOSE BUTTON (X BUTTON SA CART)
+   - Button para isara o alisin ang item
+   - Bilog na design na parang close icon
+=================================================== */
+.close-btn {
+    height: 100%;
+    top: 5px;
+    background-color: #6F4E37;
+    color: #fff;
+    padding: 5px;
+    border-radius: 50%;
+    display: inline-block;
+    line-height: 1;
+    font-size: 25px;
+}
+
+
+/* ===================================================
+   QUANTITY LABEL
+   - Label na nagpapakita ng quantity ng item
+=================================================== */
+.quantity-label {
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+
+/*----------------------CART FORM----------------------*/
+
+
+/* ===================================================
+   TOP MENU SECTION
+   - Heading at description ng menu page
+=================================================== */
+
+/*top menu start*/
+.menu .heading {
+    margin-top: 150px;
+    font-size: 6rem;
+    text-align: center;
+}
+
+.menu .heading span {
+    color: var(--dark-main);
+}
+
+.menu .heading-description {
+    text-align: center;
+    padding-bottom: 2rem;
+    font-size: 1.5rem;
+}
+
+
+/* ===================================================
+   ORDER GUIDE SECTION
+   - Button at image na guide kung paano mag-order
+=================================================== */
+
+    /*instructions guide*/
+    .order-guide {
+        display: block;
+        justify-content: center;
+        margin-top: 30px;
+        text-align: center;
+    }
+
+    .order-guide button {
+        font-size: 25px;
+        color: #fff;
+        background-color: var(--main-color);
+        border-radius: 50px;
+        border-color: var(--dark-main);
+        border-style: solid;
+        padding: 5px;
+        padding-right: 10px;
+        padding-left: 10px;
+        cursor: pointer;
+    }
+
+    .order-guide button:hover {
+        background-color: var(--dark-main);
+    }
+
+    .order-guide img {
+        width: 70%;
+        height: 70%;
+        display: none;
+        padding-left: 15%;
+        padding-right: 50px;
+        margin-bottom: 50px;
+    }
+    /*instructions guide end*/
+
+
+/* ===================================================
+   CATEGORY TITLE
+   - Label ng category tulad ng Hot Coffee, Iced Coffee
+=================================================== */
+
+/*category-text start*/
+.menu .category-text {
+    text-align: center;
+    margin-top: 50px;
+    margin-bottom: 20px;
+}
+
+.menu .category-text h3 {
+    border: var(--dark-main);
+    border-radius: 50px;
+    border-style: solid;
+    border-width: 6px;
+    display: inline-block;
+    font-size: 70px;
+    text-align: center;
+    padding: 1rem;
+    margin-bottom: 50px;
+    margin-top: 10px;
+}
+/*category-text end*/
+
+/*top menu end*/
+
+
+/* ===================================================
+   MENU SECTION CONTAINER
+   - Wrapper ng lahat ng menu items
+=================================================== */
+
+/*for styling menu*/
+.menu-section {
+    background-color: none;
+    /* Set the background color for the menu section */
+    /* Add other container styles specific to the menu section here */
+}
+
+.menu .container {
+    display: flex;
+    flex-wrap: flex;
+    /* padding: 2.5rem 0; */
+}
+
+
+/* ===================================================
+   MENU ITEM BOX
+   - Card design ng bawat produkto
+=================================================== */
+.menu .container .menu-box {
+    /* background: var(--white); */
+    /* Change the width and height as needed */
+    width: 70%; /* Adjust the width */
+    max-width: 400px; /* You can set a maximum width if needed */
+    height: 100%; /* Adjust the height */
+    max-height: 200%;
+    /* cursor: pointer; */
+    box-shadow: 3px 3px 10px rgba(179, 179, 179, 0.2);
+    border-radius: 20px;
+    padding: 0.5rem;
+    border: var(--dark-main);
+    border-radius: 20px;
+    border-style: solid;
+    border-width: 3px;
+    margin-right: 25px;
+    margin-left: 25px;
+}
+
+
+/* Product image */
+.menu .container .menu-box img {
+    width: 95%;
+    border-radius: 10px;
+    /* margin-left: 5px; */
+}
+
+
+/* ===================================================
+   MENU ITEM CONTENT
+   - Pangalan, description, options, at buttons
+=================================================== */
+.menu .container .menu-box .menu-content {
+    padding: 1.2rem;
+    text-align: center;
+}
+
+.menu .container .menu-box .menu-content h3 {
+    font-size: 20px;
+    padding-top: 1px;
+    margin-bottom: 7px;
+    text-align: center;
+}
+
+.menu .container .menu-box .menu-content p {
+    font-size: 1rem;
+    padding: 1.3 rem 0;
+    padding-right: 15px;
+    padding-left: 15px;in
+    font-weight: 400;
+    color: var(--black);
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+
+/* Hover effect ng menu card */
+/*.menu .container .menu-box:hover img{
+    transform: scale(1.1);
+    transition-duration: 0.3s;
+}*/
+
+.menu .container .menu-box:hover {
+    box-shadow: 0px 0px 10px 0px #865439;
+}
+
+
+/* ===================================================
+   SELECT DROPDOWN (SIZE / OPTION)
+=================================================== */
+.menu .container .menu-box .menu-content select {
+    font-size: 15px;
+    color: #fff;
+    background-color: var(--main-color);
+    border-radius: 50px;
+    border-color: var(--dark-main);
+    border-style: solid;
+    padding: 5px;
+    padding-right: 10px;
+    padding-left: 10px;
+    margin-bottom: 20px;
+}
+
+
+/* ===================================================
+   ADD TO CART BUTTON
+=================================================== */
+.menu .container .menu-box .menu-content button {
+    font-size: 15px;
+    color: #fff;
+    background-color: var(--main-color);
+    border-radius: 50px;
+    border-color: var(--dark-main);
+    border-style: solid;
+    padding: 5px;
+    padding-right: 10px;
+    padding-left: 10px;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.menu .container .menu-box .menu-content button:hover {
+    background-color: var(--dark-main);
+}
+
+
+/* ===================================================
+   FOOTER SECTION
+   - Pinakailalim ng website
+=================================================== */
+
+/*FOOTER START*/
+.footer {
+    width: 100%;
+    height: auto;
+    background: var(--bg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding-top: 1rem;
+    margin-top: 3rem;
+}
+
+.footer .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+    padding: 0.5rem 0;
+}
+
+.footer .container .footer-box {
+    padding: 1rem;
+    margin-left: 50px;
+}
+
+.footer .container .footer-box-1 {
+    margin-left: 50px;
+    padding: 1rem;
+}
+
+
+/* ===================================================
+   FOOTER TEXT STYLES
+=================================================== */
+.footer .container .footer-box-1 h3 {
+    color: black;
+    font-size: 1.8rem;
+    letter-spacing: 0.1rem;
+}
+
+.footer .container .footer-box-1 .footer-loc a {
+    color: black;
+    font-size: 20px;
+}
+
+
+/* general text format start */
+.footer .container .footer-box h3 {
+    color: black;
+    font-size: 1.8rem;
+    font-weight: bolder;
+    letter-spacing: 0.1rem;
+}
+
+.footer .container .footer-box p {
+    color: black;
+    font-size: 1.5rem;
+    line-height: 2.5rem;
+    padding: 1.2rem 0;
+}
+/* general text format end */
+
+
+/* ===================================================
+   FOOTER FORM (NEWSLETTER)
+=================================================== */
+.footer .container .footer-box form input {
+    width: 70%;
+    padding: 1rem;
+    border-radius: 40px;
+}
+
+.footer .container .footer-box p a {
+    color: var(--bg);
+}
+
+.footer .container .footer-box form button {
+    background: var(--bg);
+    color: black;
+    padding: 1rem;
+    /* cursor: pointer; */
+    border: none;
+    font-size: 20px;
+}
+
+
+/* ===================================================
+   FOOTER ICONS (SOCIAL MEDIA)
+=================================================== */
+.footer .container .footer-box div a {
+    margin: 0.5rem;
+    color: black;
+    display: inline-block;
+    width: 3rem;
+    height: 3rem;
+    line-height: 3rem;
+    text-align: black;
+}
+
+.footer .container .footer-box .icons {
+    font-size: 50px;
+}
+
+.footer .container .footer-box .icons button:hover {
+    /* font-size: 50px; */
+    color: floralwhite;
+}
+
+.footer .container .footer-box .icons a {
+    display: ;
+}
+
+.footer .container .footer-box .icons a:hover {
+    color: floralwhite;
+    font-size: 60px;
+}
+
+/*FOOTER END*/
